@@ -213,7 +213,7 @@ function ver(m){sel=m;const d=M[m];$('busca').value=d.n;$('pct').textContent=d1(
  barras('hist',d.h,d1);$('hnota').textContent='En 2018 iba en coalición con Podemos e IU.'+(d.h.some(x=>x[0]=='Generales 2023')?' En las generales de 2023 solo se presentó en Cádiz.':'');
  if(grupo)map.removeLayer(grupo);pol={};const cs=codigos(m);
  grupo=L.featureGroup(cs.filter(c=>G[c]).map(c=>pol[c]=L.polygon(G[c].map(p=>[dec(p)]),{color:'#fff',stroke:m!=='00',weight:1.5,fillOpacity:1}).bindTooltip(()=>ficha(c),{sticky:true}))).addTo(map);
- for(const c in pol)pol[c].on('mousemove mouseover',function(e){this.getTooltip().options.direction=e.containerPoint.x>map.getSize().x-590?'left':'right'});  // que la ficha no quede bajo el panel de capas
+ for(const c in pol)pol[c].on('mousemove mouseover',function(e){this.getTooltip().options.direction=e.containerPoint.x>Math.max(350,map.getSize().x-590)?'left':'right'});  // que la ficha no quede bajo el panel de capas
  encuadra(cs);encima();pinta();
  const li=(a,b,t,v)=>`<li><button data-${a}="${b}"><span>${t}</span><b>${v}</b></button></li>`;
  if(m==='00'){$('tit').textContent='Municipios con más votantes potenciales (% del censo, más de 20.000 electores)';
@@ -237,7 +237,7 @@ $('pv').innerHTML=Object.keys(Q).map(v=>`<button data-v="${v}">${v}</button>`).j
 $('tb').innerHTML='<tr><th>Tipo</th><th class="n">Censo</th><th class="n">Ya la votan</th><th class="n">Votantes potenciales</th></tr>'+T.map((t,i)=>`<tr><td><s style="background:${CT[i]}"></s><b>${t[0]}</b><small>${t[1]}</small></td><td class="n" data-l="Censo">${k(t[2])}</td><td class="n" data-l="Ya la votan">${k(t[3])}</td><td class="n" data-l="Potenciales">${rango(t[4],t[5])}</td></tr>`).join('');
 function vista(v){document.querySelectorAll('.vista').forEach(x=>x.hidden=x.id!==v);document.querySelectorAll('.barra nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='mapa')map.invalidateSize();scrollTo(0,0)}
 document.querySelector('.barra').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v)vista(b.dataset.v)};
-if(innerWidth<=820)$('capas').open=false;
+if(innerWidth<=1300)$('capas').open=false;
 ver(M[location.hash.slice(1)]?location.hash.slice(1):'11027');
 if(['#perfiles','#metodologia','#autor'].includes(location.hash))vista(location.hash.slice(1));
 </script></body></html>
