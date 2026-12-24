@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="pulso-shell" content="7204be3c7a3d82d8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso Andaluz</title>
+<meta name="description" content="La opinión pública andaluza oleada a oleada desde 2019, con cifras calculadas a partir de los microdatos del Barómetro Andaluz (Fundación CENTRA), intervalos de confianza, desgloses, mapas por provincia y la redacción literal de cada pregunta.">
+<meta property="og:title" content="Pulso Andaluz">
+<meta property="og:description" content="La opinión pública andaluza oleada a oleada desde 2019, calculada a partir de los microdatos del Barómetro Andaluz (Fundación CENTRA).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aloport.github.io/pulso-andaluz/">
+<link rel="canonical" href="https://aloport.github.io/pulso-andaluz/">
+<meta property="og:image" content="https://aloport.github.io/centra-mcp/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulso Andaluz: la opinión pública andaluza, oleada a oleada, desde 2019">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#007a3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23007a3d'/%3E%3Cpath d='M10.4 27V16.6A6.2 6.2 0 1 1 21.6 16.6V27' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M8.6 16.8h4.6M18.8 16.8h4.6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8.2' r='1.6' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="preload" href="/centra-mcp/fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/centra-mcp/fonts/FiraSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/centra-mcp/style.css">
+<script src="/centra-mcp/vendor/d3.min.js"></script>
+<script type="module" src="/centra-mcp/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#/" aria-label="Pulso Andaluz, portada">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="tile" width="32" height="32" rx="7"/><path class="arch" d="M10.4 27V16.6A6.2 6.2 0 1 1 21.6 16.6V27"/><path class="cap" d="M8.4 16.8h4.2M19.4 16.8h4.2"/><circle class="key" cx="16" cy="7.6" r="1.6"/></svg>
+      <span class="brand-text"><span class="brand-name">Pulso Andaluz</span></span>
+    </a>
+    <nav class="tabs" aria-label="Secciones">
+      <a href="#/" data-view="portada">Portada</a>
+      <a href="#/temas" data-view="temas">Temas</a>
+      <a href="#/provincias" data-view="provincias">Territorio</a>
+      <a href="#/perfiles" data-view="perfiles">Perfiles</a>
+      <a href="#/cambios" data-view="cambios">Qué está cambiando</a>
+      <a href="#/explorador" data-view="explorador">Preguntas</a>
+      <a href="#/cobertura" data-view="cobertura">Cobertura</a>
+      <a href="#/oleadas" data-view="oleadas">Oleadas</a>
+      <a href="#/metodo" data-view="metodo">Método</a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="search-btn" id="open-search" aria-label="Buscar (atajo: barra inclinada)"><span>Buscar</span><kbd>/</kbd></button>
+      <button type="button" class="theme" id="theme">Modo oscuro</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+  <section id="view-portada" class="view view-wide" hidden>
+    <div id="overview"></div>
+  </section>
+
+  <section id="view-temas" class="view view-wide" hidden>
+    <div id="themes"></div>
+  </section>
+
+  <section id="view-provincias" class="view view-wide" hidden>
+    <div id="provinces"></div>
+  </section>
+
+  <section id="view-perfiles" class="view view-wide" hidden>
+    <div id="profiles"></div>
+  </section>
+
+  <section id="view-indicadores" class="view" hidden>
+    <aside class="side" id="ind-list" aria-label="Indicadores"></aside>
+    <article class="panel" id="ind-panel"></article>
+  </section>
+
+  <section id="view-cambios" class="view view-wide" hidden>
+    <div class="panel prose-wide" id="changes"></div>
+  </section>
+
+  <section id="view-explorador" class="view" hidden>
+    <aside class="side">
+      <label class="search exp-select-wrap"><span>Pregunta</span>
+        <select id="exp-select" aria-label="Pregunta repetida"></select></label>
+      <label class="search exp-search-wrap"><span>Buscar una pregunta</span>
+        <input type="search" id="exp-search" placeholder="vivienda, Moreno, inmigración…" autocomplete="off"></label>
+      <p class="hint" id="exp-count" aria-live="polite"></p>
+      <ul class="list" id="exp-list"></ul>
+    </aside>
+    <article class="panel" id="exp-panel"></article>
+  </section>
+
+  <section id="view-cobertura" class="view view-wide" hidden>
+    <div class="panel">
+      <h2>Qué se preguntó y cuándo</h2>
+      <p class="sub">Cada fila es una pregunta que aparece en tres o más Barómetros; cada columna, una oleada. Pulsa una pregunta para ver sus resultados.</p>
+      <div class="cov-tools">
+        <label class="search inline"><span>Filtrar</span><input type="search" id="cov-search" placeholder="escribe para filtrar" autocomplete="off"></label>
+        <p class="hint" id="cov-count" aria-live="polite"></p>
+      </div>
+      <div class="coverage" id="coverage"></div>
+    </div>
+  </section>
+
+  <section id="view-oleadas" class="view view-wide" hidden>
+    <div class="panel" id="waves"></div>
+  </section>
+
+  <section id="view-metodo" class="view view-wide" hidden>
+    <div class="panel prose" id="method"></div>
+  </section>
+</main>
+
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="tile" width="32" height="32" rx="7"/><path class="arch" d="M10.4 27V16.6A6.2 6.2 0 1 1 21.6 16.6V27"/><path class="cap" d="M8.4 16.8h4.2M19.4 16.8h4.2"/><circle class="key" cx="16" cy="7.6" r="1.6"/></svg>Pulso Andaluz</p>
+    <p id="foot-stats"></p>
+    <p id="source-line"></p>
+    <p>Proyecto de Alberto López Ortega, hecho con <a href="https://github.com/aloport/centra-mcp">centra-mcp</a> a partir de <a href="https://github.com/jordi-munoz/cis-mcp">cis-mcp</a> de Jordi Muñoz. Las cifras son cálculos propios a partir de los microdatos públicos del CENTRA, que no participa en el proyecto. <a href="#/metodo">Método y cita</a></p>
+  </div>
+</footer>
+</body>
+</html>
